@@ -5,8 +5,10 @@ import lombok.RequiredArgsConstructor;
 import org.example.project3.Api.ApiResponse;
 import org.example.project3.DTO.IN.EmployeeDTOIN;
 import org.example.project3.Model.Employee;
+import org.example.project3.Model.User;
 import org.example.project3.Service.AuthEmployeeService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,17 +32,17 @@ public class AuthEmployeeController {
         return ResponseEntity.ok(authEmployeeService.getEmployees());
     }
 
-    //Update, admin
-    @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateEmployee(@PathVariable Integer id, @RequestBody Employee employee) {
-        authEmployeeService.updateEmployee(id, employee);
+    //Update, employee
+    @PutMapping("/update")
+    public ResponseEntity<?> updateEmployee(@AuthenticationPrincipal User user, @RequestBody EmployeeDTOIN employeeDTOIN) {
+        authEmployeeService.updateEmployee(user.getId(), employeeDTOIN);
         return ResponseEntity.ok(new ApiResponse("Employee updated successfully"));
     }
 
-    //Delete, admin
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteEmployee(@PathVariable Integer id) {
-        authEmployeeService.deleteEmployee(id);
+    //Delete, employee
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deleteEmployee(@AuthenticationPrincipal User user) {
+        authEmployeeService.deleteEmployee(user.getId());
         return ResponseEntity.ok(new ApiResponse("Employee deleted successfully"));
     }
 }

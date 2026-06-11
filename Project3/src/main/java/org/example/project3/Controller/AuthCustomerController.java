@@ -5,8 +5,10 @@ import lombok.RequiredArgsConstructor;
 import org.example.project3.Api.ApiResponse;
 import org.example.project3.DTO.IN.CustomerDTOIN;
 import org.example.project3.Model.Customer;
+import org.example.project3.Model.User;
 import org.example.project3.Service.AuthCustomerService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,17 +32,17 @@ public class AuthCustomerController {
         return ResponseEntity.ok(authCustomerService.getCustomers());
     }
 
-    //Update, admin
-    @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateCustomer(@PathVariable Integer id, @RequestBody Customer customer) {
-        authCustomerService.updateCustomer(id, customer);
+    //Update, customer
+    @PutMapping("/update")
+    public ResponseEntity<?> updateCustomer(@AuthenticationPrincipal User user, @RequestBody @Valid CustomerDTOIN customerDTOIN) {
+        authCustomerService.updateCustomer(user.getId(), customerDTOIN);
         return ResponseEntity.ok(new ApiResponse("Customer updated successfully"));
     }
 
-    //Delete, admin
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteCustomer(@PathVariable Integer id) {
-        authCustomerService.deleteCustomer(id);
+    //Delete, customer
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deleteCustomer(@AuthenticationPrincipal User user) {
+        authCustomerService.deleteCustomer(user.getId());
         return ResponseEntity.ok(new ApiResponse("Customer deleted successfully"));
     }
 }

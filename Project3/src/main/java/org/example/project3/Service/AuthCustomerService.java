@@ -46,23 +46,27 @@ public class AuthCustomerService {
         return customerDTOOUTS;
     }
 
-    public void updateCustomer(Integer id, Customer customer) {
+    public void updateCustomer(Integer id, CustomerDTOIN customerDTOIN) {
         Customer oldCustomer = findCustomer(id);
+        User user = authRepository.findUserById(id);
 
-        String hashPassword = new BCryptPasswordEncoder().encode(customer.getUser().getPassword());
+        String hashPassword = new BCryptPasswordEncoder().encode(customerDTOIN.getPassword());
 
-        oldCustomer.getUser().setUsername(customer.getUser().getUsername());
-        oldCustomer.getUser().setPassword(hashPassword);
-        oldCustomer.getUser().setName(customer.getUser().getName());
-        oldCustomer.getUser().setEmail(customer.getUser().getEmail());
-        oldCustomer.setPhoneNumber(customer.getPhoneNumber());
+        user.setUsername(customerDTOIN.getUsername());
+        user.setPassword(hashPassword);
+        user.setName(customerDTOIN.getName());
+        user.setEmail(customerDTOIN.getEmail());
 
+        oldCustomer.setPhoneNumber(customerDTOIN.getPhoneNumber());
+        oldCustomer.setUser(user);
+
+        authRepository.save(user);
         customerRepository.save(oldCustomer);
     }
 
     public void deleteCustomer(Integer id) {
         Customer customer = findCustomer(id);
-        customerRepository.delete(customer);
+        authRepository.delete(customer.getUser());
     }
 
     public Customer findCustomer(Integer id){

@@ -47,24 +47,29 @@ public class AuthEmployeeService {
         return employeeDTOOUTS;
     }
 
-    public void updateEmployee(Integer id, Employee employee) {
+    public void updateEmployee(Integer id, EmployeeDTOIN employeeDTOIN) {
         Employee oldEmployee = findEmployee(id);
 
-        String hashPassword = new BCryptPasswordEncoder().encode(employee.getUser().getPassword());
+        User user = authRepository.findUserById(id);
 
-        oldEmployee.getUser().setUsername(employee.getUser().getUsername());
-        oldEmployee.getUser().setPassword(hashPassword);
-        oldEmployee.getUser().setName(employee.getUser().getName());
-        oldEmployee.getUser().setEmail(employee.getUser().getEmail());
-        oldEmployee.setPosition(employee.getPosition());
-        oldEmployee.setSalary(employee.getSalary());
+        String hashPassword = new BCryptPasswordEncoder().encode(employeeDTOIN.getPassword());
 
+        user.setUsername(employeeDTOIN.getUsername());
+        user.setPassword(hashPassword);
+        user.setName(employeeDTOIN.getName());
+        user.setEmail(employeeDTOIN.getEmail());
+
+        oldEmployee.setPosition(employeeDTOIN.getPosition());
+        oldEmployee.setSalary(employeeDTOIN.getSalary());
+        oldEmployee.setUser(user);
+
+        authRepository.save(user);
         employeeRepository.save(oldEmployee);
     }
 
     public void deleteEmployee(Integer id) {
         Employee employee = findEmployee(id);
-        employeeRepository.delete(employee);
+        authRepository.delete(employee.getUser());
     }
 
     public Employee findEmployee(Integer id){

@@ -39,18 +39,28 @@ public class AccountService {
         return accountDTOOUTS;
     }
 
-    public void updateAccount(Integer id, Account account) {
+    public void updateAccount(Integer customerId, Integer id, Account UpdateAccount) {
+        Customer customer = findCustomer(customerId);
         Account oldAccount = findAccount(id);
 
-        oldAccount.setAccountNumber(account.getAccountNumber());
-        oldAccount.setBalance(account.getBalance());
-        oldAccount.setIsActive(account.getIsActive());
+        if (!oldAccount.getCustomer().getId().equals(customer.getId())) {
+            throw new ApiException("Sorry, you do not have the authority to view this account");
+        }
+
+        oldAccount.setAccountNumber(UpdateAccount.getAccountNumber());
+        oldAccount.setBalance(UpdateAccount.getBalance());
+        oldAccount.setIsActive(UpdateAccount.getIsActive());
 
         accountRepository.save(oldAccount);
     }
 
-    public void deleteAccount(Integer id) {
+    public void deleteAccount(Integer customerId, Integer id) {
+        Customer customer = findCustomer(customerId);
         Account account = findAccount(id);
+
+        if (!account.getCustomer().getId().equals(customer.getId())) {
+            throw new ApiException("Sorry, you do not have the authority to view this account");
+        }
         accountRepository.delete(account);
     }
 

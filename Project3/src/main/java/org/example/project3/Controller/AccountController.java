@@ -32,17 +32,17 @@ public class AccountController {
         return ResponseEntity.ok(accountService.getAccounts());
     }
 
-    // Update, admin
+    // Update, customer
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateAccount(@PathVariable Integer id, @RequestBody Account account) {
-        accountService.updateAccount(id, account);
+    public ResponseEntity<?> updateAccount(@AuthenticationPrincipal User user, @PathVariable Integer id, @RequestBody Account account) {
+        accountService.updateAccount(user.getId(), id, account);
         return ResponseEntity.ok(new ApiResponse("Account updated successfully"));
     }
 
-    // Delete, admin
+    // Delete, customer
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<?> deleteAccount(@PathVariable Integer id) {
-        accountService.deleteAccount(id);
+    public ResponseEntity<?> deleteAccount(@AuthenticationPrincipal User user, @PathVariable Integer id) {
+        accountService.deleteAccount(user.getId(), id);
         return ResponseEntity.ok(new ApiResponse("Account deleted successfully"));
     }
 

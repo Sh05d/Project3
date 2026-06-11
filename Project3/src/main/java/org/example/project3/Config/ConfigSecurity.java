@@ -29,17 +29,17 @@ public class ConfigSecurity {
                         .requestMatchers("/api/v1/customer/register",
                                 "/api/v1/employee/register").permitAll()
                         .requestMatchers("/api/v1/employee/get",
-                                "/api/v1/employee/update/{id}",
-                                "/api/v1/employee/delete/{id}",
                                 "/api/v1/customer/get",
-                                "/api/v1/customer/update/{id}",
-                                "/api/v1/customer/delete/{id}",
-                                "/api/v1/account/get",
-                                "/api/v1/account/update/{id}",
-                                "/api/v1/account/delete/{id}").hasAuthority("ADMIN")
+                                "/api/v1/account/get").hasAuthority("ADMIN")
                         .requestMatchers("/api/v1/account/activate/{accountId}",
+                                "/api/v1/employee/update",
+                                "/api/v1/employee/delete",
                                 "/api/v1/account/block/{accountId}").hasAuthority("EMPLOYEE")
-                        .requestMatchers("/api/v1/account/create-account",
+                        .requestMatchers("/api/v1/customer/update",
+                                "/api/v1/customer/delete",
+                                "/api/v1/account/update",
+                                "/api/v1/account/delete",
+                                "/api/v1/account/create-account",
                                 "/api/v1/account/account-details/{accountId}",
                                 "/api/v1/account/customer-accounts",
                                 "/api/v1/account/deposit/{accountId}",
